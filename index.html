@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Augustine Wisely Bezalel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F7F5F0;--panel:#FFFFFF;--ink:#15171C;--muted:#6B6F76;--rule:#DCD7CD;
+  --accent:#0E6F74;--accent-2:#C2572B;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+    --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+  --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(24px,5vw,48px);
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:clamp(26px,5.2vw,40px);line-height:1.08;margin:6px 0 0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.standfirst{margin:10px 0 0;max-width:58ch;color:var(--muted);font-size:clamp(14px,1.9vw,16px)}
+.standfirst b{color:var(--ink);font-weight:500}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:clamp(14px,2.4vw,20px)}
+.panel-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--paper);background:var(--ink);padding:2px 6px;border-radius:2px}
+.panel-head h2{margin:0;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.plot{position:relative;width:100%;aspect-ratio:16/8;max-width:100%;min-height:210px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.node{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:8px 9px;margin:0;cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--muted);white-space:nowrap;border-radius:3px;transition:color .18s ease}
+.node:hover{color:var(--ink)}
+.node[aria-current="true"]{color:var(--accent);font-weight:500}
+.node:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;margin-top:14px}
+.legend .k{font-family:var(--mono);font-size:12px;color:var(--accent-2);white-space:nowrap}
+.legend h3{margin:0;font-size:clamp(15px,2.2vw,17px);font-weight:600;letter-spacing:-.01em}
+.legend p{grid-column:2;margin:2px 0 0;font-size:14.5px;color:var(--muted);max-width:60ch;min-width:0}
+.legend p em{color:var(--ink);font-style:normal;font-weight:500}
+.bring{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bring li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;font-size:14.5px;min-width:0}
+.bring span{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:4px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:var(--accent)}
+.mail{display:inline-flex;align-items:center;gap:8px}
+.mail code{font-family:var(--mono);font-size:12.5px;color:var(--ink);user-select:all}
+.copy{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--rule);
+  color:var(--muted);padding:3px 7px;border-radius:2px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--muted)}
+nav{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-top:4px}
+nav button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;
+  border-bottom:2px solid transparent;color:var(--muted);padding:8px 2px;margin-right:22px;cursor:pointer;transition:color .16s ease}
+nav button:hover{color:var(--ink)}
+nav button[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent-2)}
+nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.page[hidden]{display:none}
+.tracks{display:grid;gap:0}
+.track{border-top:1px solid var(--rule)}
+.track:first-child{border-top:0}
+.track>button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;background:none;border:0;
+  padding:13px 0;margin:0;cursor:pointer;text-align:left;color:inherit;font-family:inherit}
+.track>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.track .num{font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:.08em}
+.track .ttl{font-size:clamp(15px,2.3vw,18px);font-weight:600;letter-spacing:-.012em;min-width:0;line-height:1.3}
+.track .sting{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}
+.track[data-open="true"] .sting{color:var(--ink)}
+.track .chev{font-family:var(--mono);font-size:13px;color:var(--muted);transition:transform .2s ease}
+.track[data-open="true"] .chev{transform:rotate(45deg)}
+.track[data-open="true"] .ttl{color:var(--accent)}
+.body{display:none;padding:0 0 15px 0;margin-left:28px}
+.track[data-open="true"] .body{display:block}
+.body p{margin:0 0 9px;font-size:14.5px;color:var(--muted);max-width:62ch}
+.body p:last-child{margin-bottom:0}
+.body em{color:var(--ink);font-style:normal;font-weight:500}
+.body .why{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--accent);border-left:2px solid var(--rule);padding-left:10px}
+.cite{font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 14px;max-width:70ch}
+.cite i{color:var(--ink);font-style:normal}
+.qfig{position:relative;width:100%;aspect-ratio:16/5.4;min-height:148px;margin-bottom:4px}
+.qfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.capwrap{position:relative;width:100%;aspect-ratio:16/7;min-height:200px}
+.capwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:none;border:0;color:var(--muted);padding:8px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hint{font-family:var(--mono);font-size:11.5px;color:var(--accent-2);letter-spacing:.02em;flex-basis:100%;min-height:1.4em}
+.mine{margin:0 0 13px;font-size:14px;color:var(--muted);max-width:62ch;border-left:2px solid var(--accent-2);padding-left:11px}
+.mine b{color:var(--ink);font-weight:500}
+.eq{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.prose p{margin:0 0 9px;font-size:14.5px;max-width:64ch}
+.prose p:last-child{margin-bottom:0}
+.prose p.lead{font-size:14.5px;font-weight:400;letter-spacing:0}
+.prose strong{font-weight:500}
+.caveat{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted);margin:11px 0 0;max-width:66ch}
+@media (max-width:520px){
+  .legend{grid-template-columns:1fr;gap:2px}
+  .legend p{grid-column:1}
+  .node{font-size:10px;padding:7px}
+  nav button{margin-right:16px;font-size:10px}
+  .body{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">for asst prof damon wong &middot; seri, ocular imaging and stance</p>
+    <h1>Augustine Wisely Bezalel</h1>
+    <p class="standfirst" id="sf">Three questions I came away with from the structure-function work, and where I think I could contribute.</p>
+  </header>
+  <nav>
+    <button data-p="1" aria-current="true">01 · what i'd contribute</button>
+    <button data-p="2">02 · how i read your result</button>
+    <button data-p="3">03 · what i've done</button>
+  </nav>
+  <div class="page" id="p1">
+  <section class="panel">
+    <div class="panel-head"><span class="tag">A</span><h2>three questions, after reading closely · tap one</h2></div>
+    <p class="cite">from <i>Update on the structure-function relationship in glaucoma</i>, Wong, Chua, Hemelings, Tan, Zhang, Ling, Garh&ouml;fer, Popa Cherecheanu, Stalmans &amp; Schmetterer, Survey of Ophthalmology 71(6), 2026 &nbsp;·&nbsp; and <i>Combining OCT and OCT angiography improves differentiation of mild cognitive impairment and Alzheimer&rsquo;s disease</i>, Alzheimer&rsquo;s Research &amp; Therapy 18(1), 2026.</p>
+    <div class="qfig"><canvas id="qf" aria-label="schematic of the selected question" role="img"></canvas></div>
+    <div class="tracks">
+
+      <div class="track" data-open="true">
+        <button aria-expanded="true"><span class="num">01</span><span class="ttl">The relationship is nonlinear, with floor effects at both ends.<span class="sting">that is range restriction operating twice, and a single cohort-wide correlation averages over all three regimes.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Your review states it plainly: strong correlations in moderate disease, divergence in early and advanced stages from floor effects and functional compensation. What that describes is <em>three different measurement regimes inside one cohort</em>.</p>
+          <p>A coefficient computed across the whole spectrum is not an average of those regimes. It is <em>larger than any of them</em>, because spanning early to advanced disease widens the range enormously, and a correlation grows with the range it is measured over. So the pooled number describes a relationship that holds nowhere in particular.</p>
+          <p>The consequence is practical rather than theoretical. <em>Two studies can report quite different coefficients with no disagreement about the underlying relationship</em>, purely from recruiting different severity mixes. The next tab shows one fixed relationship giving 0.15 in early disease, 0.82 in moderate, and 0.94 pooled.</p>
+          <p>Stratified reporting costs nothing on data that already exists, and makes studies comparable in a way a single pooled coefficient cannot.</p>
+          <p class="why">the fix here is reporting, not recruitment, which makes it free.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">02</span><span class="ttl">Cross-device harmonization remains a key limitation.<span class="sting">this is the multi-site MRI problem, and MRI has spent a decade building partial answers.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Different OCT platforms segment layers differently, use different reference planes and report thicknesses that are not interchangeable. That is structurally the same problem neuroimaging has with scanner and sequence effects on cortical thickness and diffusion metrics.</p>
+          <p>The imported tools are worth considering: <strong>travelling-subject designs</strong>, where a handful of people are imaged on every device to estimate the transform directly; <strong>empirical Bayes harmonization</strong> of the ComBat family, which removes site effects while preserving biological covariates; and simply treating device as a modelled covariate with an interaction term rather than an afterthought.</p>
+          <p>The caution that comes with them is also worth importing. Harmonization removes site effects <em>and</em> any real biology that happens to be confounded with site, so it helps most when device is not aligned with disease prevalence, and can hurt when it is.</p>
+          <p class="why">the neighbouring field solved a version of this, and the methods transfer.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">03</span><span class="ttl">AI-driven modelling to predict visual field loss.<span class="sting">a deep model on OCT will learn the device signature as readily as the disease.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>If device is confounded with recruiting site, and site with case mix, a network has a shortcut available that is easier to learn than pathology. It will take it, and internal validation will not notice, because the shortcut is present in the held-out patients too.</p>
+          <p>The diagnostic test is a <em>held-out device</em>, not a held-out patient: train on one platform, evaluate on another. A model that drops sharply was leaning on acquisition. One that holds up has learned something about eyes.</p>
+          <p>I came to this from the acquisition side. <em>I work in R&amp;D at Siemens Healthineers</em>, where how much of an image is the scanner rather than the patient is the daily question, and I would be useful on exactly the part most imaging groups treat as someone else&rsquo;s problem.</p>
+          <p class="why">the right test set is a different machine, not a different person.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">B</span><h2>why this group</h2></div>
+    <p class="lead">Four years of turning images that someone would otherwise have graded by eye into continuous, rater-free numbers. At University Medical Center Groningen that meant a diffusion pipeline computing PSMD, a skeletonised measure of small vessel disease that needs no visual grading at all.</p>
+    <p class="lead">Your field is doing the same thing one organ over, with better resolution and a harder device problem. The methods I would bring are the same ones.</p>
+  </section>
+  </div>
+  <div class="page" id="p2" hidden>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">C</span><h2>one relationship, three severity strata</h2></div>
+    <p class="mine"><b>The underlying structure-function relationship is identical and linear in every stratum below.</b> What changes is only which part of the range you are looking at, and where the measurement floors sit. Watch the correlation move. <span class="eq">r = f(range)</span></p>
+    <div class="capwrap"><canvas id="cap" aria-label="simulated structure-function data showing correlation varying by severity stratum" role="img"></canvas></div>
+    <div class="controls">
+      <span class="seg" role="group" aria-label="severity stratum">
+        <button id="s-early" aria-pressed="false">early</button>
+        <button id="s-mod" aria-pressed="true">moderate</button>
+        <button id="s-adv" aria-pressed="false">advanced</button>
+        <button id="s-all" aria-pressed="false">pooled</button>
+      </span>
+      <span class="hint" id="hint">moderate disease: the full relationship is visible, and the correlation is strong.</span>
+    </div>
+    <p class="caveat">Simulation. One fixed linear relationship between a structural and a functional measure, with a floor on the functional measure in advanced disease and a ceiling on the structural measure in early disease, plus measurement noise. Illustrative of range restriction; magnitudes are not estimates from any cohort.</p>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">D</span><h2>what the reading buys</h2></div>
+    <p>A correlation is <strong>a statement about a range as much as about a relationship</strong>. Restrict the range and the coefficient falls, with no change in the underlying biology.</p>
+    <p>Here it happens twice, at both ends, for different reasons: a structural ceiling before damage becomes measurable, and a functional floor once the test bottoms out.</p>
+    <p>So a pooled coefficient is inflated by breadth of recruitment, which makes <strong>cross-study comparison of pooled coefficients close to meaningless</strong> unless the severity mixes match, and makes the pooled figure a poor guide to what to expect in any individual patient.</p>
+    <p>Reporting by stratum fixes it on existing data, and has a bonus: <strong>the stratum where the relationship breaks down is clinically the interesting one</strong>, because that is where a structural measure stops being a useful surrogate for function.</p>
+  </section>
+  </div>
+  <div class="page" id="p3" hidden>
+
+  <section class="panel">
+    <div class="panel-head"><span class="tag">E</span><h2>state space of prior work</h2></div>
+    <div class="plot">
+      <canvas id="c"></canvas>
+      <button class="node" data-i="0" aria-current="true">pipelines at scale</button>
+      <button class="node" data-i="1">networks in dementia</button>
+      <button class="node" data-i="2">bodies, no sensors</button>
+      <button class="node" data-i="3">states from signals</button>
+    </div>
+    <div class="legend">
+      <span class="k" id="k">01</span>
+      <h3 id="t">pipelines at scale</h3>
+      <p id="d">An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort.</p>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">F</span><h2>what i'd bring</h2></div>
+    <ul class="bring">
+      <li><span>01</span><div>Continuous, rater-free imaging markers: a diffusion pipeline in FSL and Luigi at UMCG computing PSMD across a cohort, unattended.</div></li>
+      <li><span>02</span><div>Acquisition-side literacy from R&amp;D at Siemens Healthineers, for the device-effect and harmonization half of the problem.</div></li>
+      <li><span>03</span><div>Validation discipline: held-out subjects rather than held-out samples, and for device effects, held-out devices.</div></li>
+      <li><span>04</span><div>Reproducible analysis in Python and R, version-controlled and documented well enough for the next person to rerun.</div></li>
+    </ul>
+  </section>
+  </div>
+
+  <footer>
+    <span class="mail"><code>augustine0521@gmail.com</code><button class="copy" id="cp">copy</button></span>
+    <a href="https://www.linkedin.com/in/augustine-w-bezalel-5a985a250" target="_blank" rel="noopener">linkedin</a>
+  </footer>
+</div>
+<script>
+const DATA = [
+  {k:"01", t:"pipelines at scale",
+   d:'An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort, relating arterial calcification to white-matter injury measured by PSMD, a continuous rater-free small-vessel-disease marker derived from DTI.'},
+  {k:"02", t:"networks in dementia",
+   d:'Final-year thesis: subject-specific haemodynamic response functions estimated from resting-state fMRI in the <em>ADNI</em> cohort, treating the vascular component of the BOLD signal as a measurement in its own right rather than a nuisance to regress away.'},
+  {k:"03", t:"bodies, no sensors",
+   d:'Gait disorders detected from Wi-Fi channel state information, nothing worn and nothing seen, validated on participants the model had never encountered. <em>IEEE SPS SIGMA grant (USD 4,000) with Dr Deepak Mishra, UNSW Sydney; submitted to ICASSP 2027</em>.'},
+  {k:"04", t:"states from signals",
+   d:'Affect from canine vocalisations (<em>41st World Veterinary Association Congress, Tokyo</em>) and a webcam gaze-tracking system for attention assessment in children with ASD (<em>finalist, NeuroDesign in HRI</em>). Hands-on MRI, PET and hybrid PET/MRI at <em>NIMHANS</em>; now in R&amp;D at <em>Siemens Healthineers</em>.'}
+];
+const SF = ["Three questions I came away with from the structure-function work, and where I think I could contribute.","Why <b>one correlation over a whole cohort</b> hides three different regimes.","Four years of turning rated images into continuous numbers."];
+
+const MONO = '"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace';
+function chip(c,x,y,w,h,label,mode){
+  c.save();
+  if(mode==="ghost"){ c.setLineDash([3,3]); c.strokeStyle=col.accent2; c.globalAlpha=.75;
+    c.strokeRect(x,y,w,h); c.setLineDash([]); c.fillStyle=col.accent2; }
+  else { c.strokeStyle=col.rule; c.strokeRect(x,y,w,h); c.fillStyle = mode==="hot"?col.accent:col.muted; }
+  c.font="10.5px "+MONO; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(label,x+w/2,y+h/2+0.5); c.restore();
+}
+function lab(c,x,y,t,color,size,align){
+  c.save(); c.font=(size||10.5)+"px "+MONO; c.textAlign=align||"left";
+  c.textBaseline="middle"; c.fillStyle=color||col.muted; c.fillText(t,x,y); c.restore();
+}
+function rng(seed){ let s=seed>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+function gauss(r){ let u=0,v=0; while(!u)u=r(); while(!v)v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function pear(a,b){
+  const n=a.length, ma=a.reduce((x,y)=>x+y,0)/n, mb=b.reduce((x,y)=>x+y,0)/n;
+  let sa=0,sb=0,sab=0;
+  for(let i=0;i<n;i++){ const da=a[i]-ma, db=b[i]-mb; sa+=da*da; sb+=db*db; sab+=da*db; }
+  return sab/Math.sqrt(sa*sb||1);
+}
+function hrfKern(len,TR,peak,disp){
+  const h=[];
+  for(let i=0;i<len;i++){
+    const t=i*TR;
+    const v=Math.pow(t/peak, peak*peak/(disp*disp))*Math.exp(-(t-peak)*peak/(disp*disp));
+    h.push(isFinite(v)&&v>0?v:0);
+  }
+  const s=h.reduce((x,y)=>x+y,0)||1;
+  return h.map(v=>v/s);
+}
+
+
+const qc=document.getElementById("qf"), qx=qc.getContext("2d");
+let qw=0,qh=0,qsel=0,qT=0,qm=0;
+function qResize(){ const r=fitCanvas(qc); if(r){ qw=r.width; qh=r.height; } }
+function qSelect(i){ if(i!==qsel){ qsel=i; qm=0; } }
+function qFrame(){
+  if(!qw) return;
+  qT+=dt; qm=Math.min(1,qm+dt*4);
+  qx.clearRect(0,0,qw,qh); qx.globalAlpha=.25+.75*qm;
+  if(qsel===0) qStrat(); else if(qsel===1) qHarm(); else qShort();
+  qx.globalAlpha=1;
+}
+function qStrat(){
+  lab(qx,qw*0.04,qh*0.13,"three regimes, one cohort",col.ink,11);
+  const L=qw*0.10,R=qw*0.92,B=qh*0.80,T=qh*0.30;
+  qx.strokeStyle=col.rule; qx.lineWidth=1;
+  qx.beginPath(); qx.moveTo(L,B); qx.lineTo(R,B); qx.moveTo(L,T); qx.lineTo(L,B); qx.stroke();
+  qx.strokeStyle=col.accent; qx.lineWidth=1.9; qx.beginPath();
+  for(let i=0;i<=80;i++){
+    const f=i/80;
+    let v=f;
+    if(f<0.28) v=0.28*0.35+f*0.08;
+    if(f>0.74) v=0.74+ (f-0.74)*0.12;
+    const X=L+(R-L)*f, Y=B-(B-T)*v;
+    i?qx.lineTo(X,Y):qx.moveTo(X,Y);
+  }
+  qx.stroke();
+  const bands=[[0,0.28,"early"],[0.28,0.74,"moderate"],[0.74,1,"advanced"]];
+  const hot=Math.floor(qT*0.6)%3;
+  bands.forEach((b,i)=>{
+    qx.fillStyle = i===hot?col.accent2:col.rule;
+    qx.globalAlpha=(.25+.75*qm)*(i===hot?.16:.07);
+    qx.fillRect(L+(R-L)*b[0],T,(R-L)*(b[1]-b[0]),B-T);
+    qx.globalAlpha=.25+.75*qm;
+    lab(qx,L+(R-L)*(b[0]+b[1])/2,qh*0.90,b[2],i===hot?col.accent2:col.muted,9.5,"center");
+  });
+  lab(qx,qw*0.04,qh*0.22,"flat, flat, steep",col.muted,10);
+}
+function qHarm(){
+  lab(qx,qw*0.04,qh*0.13,"two devices, one quantity",col.ink,11);
+  const y=qh*0.46;
+  const off=Math.sin(qT*0.8)*qw*0.035;
+  [["device A",col.accent,-1],["device B",col.accent2,1]].forEach(([nm,c,s],i)=>{
+    const yy=y+i*qh*0.26;
+    qx.strokeStyle=col.rule; qx.lineWidth=1;
+    qx.beginPath(); qx.moveTo(qw*0.22,yy); qx.lineTo(qw*0.94,yy); qx.stroke();
+    const rr=rng(21+i);
+    for(let k=0;k<22;k++){
+      const x=qw*0.30+ (qw*0.56)*rr()*0.9 + s*off;
+      qx.fillStyle=c; qx.globalAlpha=(.25+.75*qm)*.6;
+      qx.beginPath(); qx.arc(x,yy,2.6,0,Math.PI*2); qx.fill();
+    }
+    qx.globalAlpha=.25+.75*qm;
+    lab(qx,qw*0.04,yy,nm,c,10);
+  });
+  lab(qx,qw*0.22,qh*0.88,"same eyes would not give the same number",col.accent2,10);
+}
+function qShort(){
+  lab(qx,qw*0.04,qh*0.13,"the shortcut a model will take",col.ink,11);
+  const steps=["device","site","case mix","label"];
+  const pad=qw*0.05, w=(qw-pad*2)/steps.length - qw*0.016;
+  steps.forEach((s,i)=>{
+    const x=pad+i*(w+qw*0.016);
+    chip(qx,x,qh*0.38,w,qh*0.26,s,i===0||i===3?"hot":"plain");
+    if(i<steps.length-1){
+      qx.strokeStyle=col.accent2; qx.lineWidth=1.4;
+      const ax=x+w+2, bx=x+w+qw*0.016-2, my=qh*0.51;
+      qx.beginPath(); qx.moveTo(ax,my); qx.lineTo(bx,my); qx.stroke();
+    }
+  });
+  const p=(qT*0.5)%1;
+  qx.fillStyle=col.accent;
+  qx.beginPath(); qx.arc(pad+p*(qw-pad*2),qh*0.74,4,0,Math.PI*2); qx.fill();
+  lab(qx,pad,qh*0.88,"easier to learn than pathology",col.accent2,10);
+}
+
+// ---- page 2 : range restriction
+const cc=document.getElementById("cap"), cx=cc.getContext("2d");
+let cw2=0,ch2=0,strat=1,cT=0,pts=null,rshow=0;
+function capResize(){ const r=fitCanvas(cc); if(r){ cw2=r.width; ch2=r.height; } }
+function makePts(){
+  const r=rng(77), out=[];
+  for(let i=0;i<420;i++){
+    const sev=r();                       // 0 = early, 1 = advanced
+    const struct = 1-sev + gauss(r)*0.06;
+    let func = struct + gauss(r)*0.10;
+    if(sev>0.72) func = Math.max(func, 0.18 + gauss(r)*0.035);   // functional floor
+    if(sev<0.26) { const s2=Math.min(struct,0.94); out.push({s:s2,f:0.92+gauss(r)*0.035,sev:sev}); continue; }
+    out.push({s:struct,f:func,sev:sev});
+  }
+  return out;
+}
+function band(){
+  if(strat===0) return [0,0.26];
+  if(strat===1) return [0.26,0.72];
+  if(strat===2) return [0.72,1];
+  return [0,1];
+}
+function recompute(){
+  if(!pts) pts=makePts();
+  const [a,b]=band();
+  const sel=pts.filter(p=>p.sev>=a&&p.sev<b);
+  rshow = sel.length>3 ? pear(sel.map(p=>p.s),sel.map(p=>p.f)) : 0;
+  return sel;
+}
+function capFrame(){
+  if(!cw2) return;
+  cT+=dt;
+  const sel=recompute();
+  cx.clearRect(0,0,cw2,ch2);
+  const L=cw2*0.09,R=cw2*0.62,T=ch2*0.14,B=ch2*0.82;
+  cx.strokeStyle=col.rule; cx.lineWidth=1;
+  cx.beginPath(); cx.moveTo(L,B); cx.lineTo(R,B); cx.moveTo(L,T); cx.lineTo(L,B); cx.stroke();
+  const PX=v=>L+(R-L)*Math.max(0,Math.min(1,v)), PY=v=>B-(B-T)*Math.max(0,Math.min(1,v));
+  const [a,b]=band();
+  pts.forEach(p=>{
+    const inb = p.sev>=a && p.sev<b;
+    cx.fillStyle = inb?col.accent:col.rule;
+    cx.globalAlpha = inb?0.55:0.14;
+    cx.beginPath(); cx.arc(PX(p.s),PY(p.f),2.2,0,Math.PI*2); cx.fill();
+  });
+  cx.globalAlpha=1;
+  if(sel.length>3){
+    const ms=sel.reduce((p,q)=>p+q.s,0)/sel.length, mf=sel.reduce((p,q)=>p+q.f,0)/sel.length;
+    let num=0,den=0;
+    sel.forEach(p=>{ num+=(p.s-ms)*(p.f-mf); den+=(p.s-ms)*(p.s-ms); });
+    const sl=num/(den||1);
+    cx.strokeStyle=col.accent2; cx.lineWidth=2;
+    cx.beginPath();
+    cx.moveTo(PX(0),PY(mf+sl*(0-ms))); cx.lineTo(PX(1),PY(mf+sl*(1-ms)));
+    cx.stroke();
+  }
+  lab(cx,L,ch2*0.07,"each dot is one eye",col.ink,10.5);
+  lab(cx,(L+R)/2,ch2*0.95,"structural measure",col.muted,10,"center");
+  cx.save(); cx.translate(cw2*0.034,(T+B)/2); cx.rotate(-Math.PI/2);
+  lab(cx,0,0,"functional measure",col.muted,10,"center"); cx.restore();
+  const rx=cw2*0.67;
+  lab(cx,rx,T+2,"correlation in this stratum",col.muted,10);
+  cx.save();
+  cx.font="600 "+Math.round(Math.min(cw2*0.072,30))+"px "+MONO;
+  cx.fillStyle = Math.abs(rshow)>0.6?col.accent:col.accent2; cx.textBaseline="middle";
+  cx.fillText("r = "+rshow.toFixed(2), rx, T+34);
+  cx.restore();
+  lab(cx,rx,T+64,"n = "+sel.length+" eyes",col.ink,10.5);
+  lab(cx,rx,T+82,"underlying relationship:",col.muted,10);
+  lab(cx,rx,T+98,"identical throughout",col.accent,10);
+}
+function press(id,on){ document.getElementById(id).setAttribute("aria-pressed",on?"true":"false"); }
+function upd(){
+  press("s-early",strat===0); press("s-mod",strat===1);
+  press("s-adv",strat===2); press("s-all",strat===3);
+  recompute();
+  const n=["early disease","moderate disease","advanced disease","the pooled cohort"][strat];
+  document.getElementById("hint").textContent =
+    "in "+n+": r = "+rshow.toFixed(2)+", from one unchanged relationship.";
+}
+["s-early","s-mod","s-adv","s-all"].forEach((id,i)=>{
+  document.getElementById(id).onclick=()=>{strat=i;upd();};
+});
+upd();
+
+const P = [[0.13,0.70],[0.39,0.28],[0.63,0.64],[0.88,0.26]];
+const SEG = 110;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const nodes = [...document.querySelectorAll(".node")];
+const kEl = document.getElementById("k"), tEl = document.getElementById("t"), dEl = document.getElementById("d");
+let W=0,H=0,path=[],sel=0,pos=0,target=0,col={};
+let last = performance.now(), dt = 1/60;
+
+function readColors(){
+  const s = getComputedStyle(document.documentElement);
+  col = {rule:s.getPropertyValue("--rule").trim(),accent:s.getPropertyValue("--accent").trim(),
+    accent2:s.getPropertyValue("--accent-2").trim(),muted:s.getPropertyValue("--muted").trim(),
+    panel:s.getPropertyValue("--panel").trim(),ink:s.getPropertyValue("--ink").trim(),
+    paper:s.getPropertyValue("--paper").trim()};
+}
+function catmull(p0,p1,p2,p3,t){
+  const t2=t*t,t3=t2*t;
+  return [0.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+          0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)];
+}
+function buildPath(){
+  path=[]; const pts=[P[0],...P,P[P.length-1]];
+  for(let i=1;i<pts.length-2;i++)
+    for(let j=0;j<SEG;j++){ const q=catmull(pts[i-1],pts[i],pts[i+1],pts[i+2],j/SEG); path.push([q[0]*W,q[1]*H]); }
+  path.push([P[P.length-1][0]*W,P[P.length-1][1]*H]);
+}
+function fitCanvas(el){
+  if(!el) return null;
+  const r = el.getBoundingClientRect();
+  if(!r.width || !r.height) return null;
+  const dpr = Math.min(window.devicePixelRatio||1,2);
+  el.width = Math.round(r.width*dpr); el.height = Math.round(r.height*dpr);
+  el.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+  return r;
+}
+function resize(){
+  const r = fitCanvas(cv); if(!r) return;
+  W = r.width; H = r.height; buildPath();
+  nodes.forEach((n,i)=>{ n.style.left=(P[i][0]*100)+"%"; n.style.top=(P[i][1]*100-(i%2?13:-13))+"%"; });
+}
+function drawStateSpace(){
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle=col.rule; ctx.lineWidth=1; ctx.beginPath();
+  for(let i=1;i<6;i++){const x=W*i/6;ctx.moveTo(x,0);ctx.lineTo(x,H);}
+  for(let i=1;i<4;i++){const y=H*i/4;ctx.moveTo(0,y);ctx.lineTo(W,y);}
+  ctx.stroke();
+  ctx.strokeStyle=col.accent; ctx.globalAlpha=.34; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(path[0][0],path[0][1]);
+  for(const pt of path) ctx.lineTo(pt[0],pt[1]);
+  ctx.stroke(); ctx.globalAlpha=1;
+  P.forEach((p,i)=>{
+    const x=p[0]*W,y=p[1]*H,on=i===sel;
+    if(on){
+      ctx.strokeStyle=col.accent; ctx.globalAlpha=.4; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(x,y,13,0,Math.PI*2); ctx.stroke();
+      ctx.globalAlpha=.18; ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1;
+    }
+    ctx.fillStyle=on?col.accent:col.muted; ctx.globalAlpha=on?1:.5;
+    ctx.beginPath(); ctx.arc(x,y,on?4.5:3,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+  });
+  pos += (target-pos)*0.075;
+  const idx=Math.max(0,Math.min(path.length-1,Math.round(pos)));
+  const d0=path[idx];
+  ctx.fillStyle=col.panel; ctx.beginPath(); ctx.arc(d0[0],d0[1],7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=col.accent2; ctx.beginPath(); ctx.arc(d0[0],d0[1],4,0,Math.PI*2); ctx.fill();
+}
+function select(i){
+  sel=i; target=i*SEG;
+  const d=DATA[i]; kEl.textContent=d.k; tEl.textContent=d.t; dEl.innerHTML=d.d;
+  nodes.forEach((n,j)=>n.setAttribute("aria-current",j===i?"true":"false"));
+}
+nodes.forEach(n=>n.addEventListener("click",()=>select(+n.dataset.i)));
+cv.addEventListener("click",e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  let best=-1,bd=30;
+  P.forEach((p,i)=>{const d=Math.hypot(p[0]*W-mx,p[1]*H-my); if(d<bd){bd=d;best=i;}});
+  if(best>=0) select(best);
+});
+document.getElementById("cp").addEventListener("click",async e=>{
+  const btn=e.currentTarget;
+  try{ await navigator.clipboard.writeText("augustine0521@gmail.com"); btn.textContent="copied"; }
+  catch(_){ btn.textContent="select it"; }
+  setTimeout(()=>btn.textContent="copy",1500);
+});
+const navBtns=[...document.querySelectorAll("nav button")];
+const pageEls=[1,2,3].map(i=>document.getElementById("p"+i));
+function show(p){
+  pageEls.forEach((el,i)=>{ if(el) el.hidden = (i+1)!==p; });
+  navBtns.forEach(b=>b.setAttribute("aria-current", (+b.dataset.p)===p ? "true":"false"));
+  document.getElementById("sf").innerHTML = SF[p-1];
+  if(p===1) qResize();
+  if(p===2) capResize();
+  if(p===3) resize();
+  if(location.hash !== "#"+p) history.replaceState(null,"","#"+p);
+}
+navBtns.forEach(b=>b.addEventListener("click",()=>show(+b.dataset.p)));
+document.querySelectorAll(".track>button").forEach((b,i)=>{
+  b.addEventListener("click",()=>{
+    const tr=b.parentElement, open=tr.dataset.open==="true";
+    document.querySelectorAll(".track").forEach(t=>{t.dataset.open="false";t.querySelector("button").setAttribute("aria-expanded","false");});
+    if(!open){ tr.dataset.open="true"; b.setAttribute("aria-expanded","true"); qSelect(i); }
+  });
+});
+function frame(){
+  const now=performance.now();
+  dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(W) drawStateSpace();
+  qFrame(); capFrame();
+  requestAnimationFrame(frame);
+}
+readColors();
+if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").addEventListener)
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",readColors);
+new ResizeObserver(()=>{resize();qResize();capResize();}).observe(document.body);
+window.addEventListener("resize",()=>{resize();qResize();capResize();});
+select(0);
+qSelect(0);
+const hv=parseInt((location.hash||"").slice(1),10);
+show(hv>=1&&hv<=3?hv:1);
+requestAnimationFrame(frame);
+
+
+</script>
+</body>
+</html>
